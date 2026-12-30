@@ -136,7 +136,7 @@ bool shouldTransmit(float ntu, const String &status, String &reason) {
   }
 
   // ST: kirim jika perubahan NTU minimal 7, baik naik maupun turun.
-  if (fabsf(ntu - lastSentNtu) >= APTEEN_SOFT_DLT) {
+  if (fabsf(ntu - lastSentNtu) <= APTEEN_SOFT_DLT) {
     reason = "SOFT_THRESHOLD";
     return true;
   }
